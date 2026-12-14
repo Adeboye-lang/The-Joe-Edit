@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Joe Edit — Website
 
-## Getting Started
+Luxury nail studio website for The Joe Edit (Gwarinpa, Abuja): services and prices, online booking with live availability, Nail Academy enquiries, contact details, and an owner dashboard.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Prisma 7 (PostgreSQL).
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install                  # also generates the Prisma client
+cp .env.example .env.local   # then set ADMIN_PASSWORD, ADMIN_SESSION_SECRET, DATABASE_URL
+npx prisma migrate deploy    # apply PostgreSQL migrations
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For Vercel: set `DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, and `NEXT_PUBLIC_SITE_URL` in Project Settings → Environment Variables. Vercel automatically runs `npm run vercel-build` (`prisma generate && prisma migrate deploy && next build`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Owner dashboard: `/admin`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Sign in with `ADMIN_PASSWORD` from `.env.local`.
 
-## Learn More
+- **Bookings**: upcoming, past and cancelled appointments with client phone, WhatsApp, email and notes. You can mark a booking completed, cancel it (this frees the slot on the website straight away), restore it, or delete it.
+- **Availability**: weekly opening hours, how often start times are offered, a break after each client, minimum notice and how far ahead clients can book. Use the calendar to close a whole day or block single times, for example for bookings taken on WhatsApp. Click **Save changes** and the website updates immediately.
+- **Enquiries**: Nail Academy enrolment enquiries. You can set each one to new, contacted or enrolled.
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| What | File |
+| --- | --- |
+| Services, prices, durations, featured services | `lib/services.ts` |
+| Academy programmes | `lib/academy.ts` |
+| Phone, WhatsApp, email, Instagram, map location | `lib/site.ts` |
+| Photos | `public/images/` (replace a file and keep its name) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The current photos are royalty-free stock images from Pexels, used as placeholders. Swap in your own work when you have it.
 
-## Deploy on Vercel
+## How booking works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Clients choose a service, then a date and time, then enter their details, and get a confirmation with a reference (e.g. `JE-7KQ2MX`).
+- Slot length follows each service's duration. Overlapping and double bookings are rejected on the server, even when two people submit at the same moment.
+- Times use Abuja time (WAT).
+- Opening hours on the Contact page and footer are read live from the dashboard settings. Default: Monday–Saturday, 9:00 AM–7:00 PM, closed Sunday.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Database & Hosting (PostgreSQL on Vercel)
+
+- Schema: `prisma/schema.prisma`. Tables: `Booking`, `Settings`, `BlockedDate`, `BlockedSlot`, `DateOverride`, `RateLimit`, `Enquiry`, `Service`, `AcademyClass`, `ClassSession`, `ClassEnrolment`, `AppMeta`.
+- Database adapter: `@prisma/adapter-pg` in `lib/db.ts` (uses `DATABASE_URL`).
+- Health check endpoint: `GET /api/health` verifies database connectivity.
+- To browse or edit data: `npm run db:studio` opens Prisma Studio.
+- After changing the schema: `npm run db:migrate -- --name describe-change`.
+- On Vercel: connect a PostgreSQL database (such as Neon, Supabase, or Vercel Postgres), set **Root Directory** to `my-app` if deploying from the outer folder, and add `DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, and `NEXT_PUBLIC_SITE_URL`.
+
+## Ready for later
+
+- **Email/SMS confirmations**: add a send step in `app/api/bookings/route.ts` after the booking is saved.

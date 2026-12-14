@@ -1,0 +1,176 @@
+// The Joe Edit — database schema (PostgreSQL for Vercel / production).
+// Local/Vercel: PostgreSQL connection string at DATABASE_URL (see .env.example).
+// After editing this file run: npx prisma migrate dev --name <change>
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// A client appointment. Service name/price are copied at booking time so
+/// later menu edits never change existing bookings.
+model Booking {
+  id              String   @id @default(uuid())
+  reference       String   @unique
+  serviceId       String
+  serviceName     String
+  price           Int
+  priceFrom       Boolean  @default(false)
+  location        String // "studio" | "home"
+  durationMinutes Int
+  date            String // YYYY-MM-DD (Abuja time)
+  time            String // HH:MM (Abuja time)
+  name            String
+  phone           String
+  email           String
+  address         String?
+  notes           String?
+  status          String   @default("confirmed") // confirmed | completed | cancelled
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([date, status])
+}
+
+/// Single row (id = 1) holding the owner's booking rules.
+model Settings {
+  id              Int      @id @default(1)
+  /// 7 entries, index 0 = Sunday: { open, start, end }
+  weeklyHours     Json
+  slotInterval    Int
+  bufferMinutes   Int
+  leadTimeMinutes Int
+  maxAdvanceDays  Int
+  updatedAt       DateTime @updatedAt
+}
+
+/// Whole days the studio is closed (holidays, days off).
+model BlockedDate {
+  date String @id // YYYY-MM-DD
+}
+
+/// Individual start times blocked by the owner.
+model BlockedSlot {
+  date String // YYYY-MM-DD
+  time String // HH:MM
+
+  @@id([date, time])
+}
+
+/// Date-specific opening hours override (open/extend/adjust hours for a single date).
+model DateOverride {
+  date  String  @id // YYYY-MM-DD
+  open  Boolean
+  start String // HH:MM
+  end   String // HH:MM
+}
+
+/// Shared rate-limit buckets for serverless login and public form protection.
+model RateLimit {
+  key       String    @id
+  count     Int
+  resetAt   DateTime
+  blockedTo DateTime?
+
+  @@index([resetAt])
+}
+
+/// Nail Academy enrolment enquiry.
+model Enquiry {
+  id         String   @id @default(uuid())
+  name       String
+  phone      String
+  email      String
+  programme  String
+  experience String
+  message    String?
+  status     String   @default("new") // new | contacted | enrolled
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+/// Service menu, managed from the dashboard (seeded from lib/services.ts the first time).
+model Service {
+  id              String   @id
+  name            String
+  description     String
+  price           Int
+  priceFrom       Boolean  @default(false)
+  durationMinutes Int
+  location        String // "studio" | "home"
+  image           String
+  active          Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+/// Nail Academy class, managed from the dashboard.
+model AcademyClass {
+  id          String         @id @default(uuid())
+  title       String
+  level       String
+  description String
+  image       String
+  format      String         @default("In person")
+  duration    String         @default("")
+  fee         Int?
+  active      Boolean        @default(true)
+  sortOrder   Int            @default(0)
+  sessions    ClassSession[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+/// A date (and time) a class runs. Students book seats on a session.
+model ClassSession {
+  id         String            @id @default(uuid())
+  classId    String
+  class      AcademyClass      @relation(fields: [classId], references: [id], onDelete: Cascade)
+  date       String // YYYY-MM-DD start date
+  endDate    String? // last day for multi-day classes
+  startTime  String // HH:MM
+  endTime    String? // HH:MM
+  seats      Int
+  note       String?
+  enrolments ClassEnrolment[]
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  @@index([date])
+}
+
+/// A seat booked on a class session. Class details are copied at booking time.
+model ClassEnrolment {
+  id         String        @id @default(uuid())
+  reference  String        @unique
+  sessionId  String?
+  session    ClassSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  classTitle String
+  date       String
+  endDate    String?
+  startTime  String
+  fee        Int?
+  name       String
+  phone      String
+  email      String
+  experience String
+  message    String?
+  status     String        @default("confirmed") // confirmed | attended | cancelled
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([createdAt])
+}
+
+/// Small key/value store (e.g. whether default content has been loaded).
+model AppMeta {
+  key   String @id
+  value String
+}

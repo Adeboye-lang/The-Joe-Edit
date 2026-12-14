@@ -1,26 +1,201 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-burgundy-50: #fbf3f5;
+  --color-burgundy-100: #f4e1e6;
+  --color-burgundy-200: #e6bfc9;
+  --color-burgundy-500: #9b3a57;
+  --color-burgundy-600: #852c48;
+  --color-burgundy-700: #6e213b;
+  --color-burgundy-800: #5a1a30;
+  --color-burgundy-900: #431325;
+  --color-burgundy-950: #2a0a16;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-gold-100: #f5ecdb;
+  --color-gold-200: #e9d8b4;
+  --color-gold-300: #d9bf8a;
+  --color-gold-400: #c8a76b;
+  --color-gold-500: #b48f52;
+  --color-gold-600: #957340;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-lilac-50: #f8f5fc;
+  --color-lilac-100: #f1ecf8;
+  --color-lilac-200: #e1d7f0;
+  --color-lilac-300: #cbbde4;
+  --color-lilac-500: #9b88c4;
+
+  --color-ivory: #fffbfa;
+  --color-cream: #f4effa; /* soft lilac section background */
+  --color-sand: #f6e9e7;
+  --color-blush-100: #fbefee;
+  --color-blush-200: #f5dcdc;
+  --color-blush-300: #ecc5c7;
+  --color-ink: #431325; /* burgundy text */
+  --color-muted: #66525d;
+
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-script: var(--font-great-vibes), "Great Vibes", cursive;
+  --font-sans: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slow-zoom: slow-zoom 18s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-33.333%); }
+  }
+  @keyframes slow-zoom {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-burgundy-800);
+    color: var(--color-ivory);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-gold-600);
+  }
+  .gold-rule {
+    display: block;
+    height: 1px;
+    width: 3.5rem;
+    background: linear-gradient(90deg, var(--color-gold-400), transparent);
+  }
+  .input {
+    width: 100%;
+    border-radius: 0.65rem;
+    border: 1px solid var(--color-lilac-300);
+    background: #fff;
+    padding: 0.75rem 0.95rem;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .input::placeholder { color: color-mix(in oklab, var(--color-muted) 70%, transparent); }
+  .input:hover { border-color: var(--color-gold-400); }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-gold-500);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-gold-300) 30%, transparent);
+  }
+  .input[aria-invalid="true"] {
+    border-color: var(--color-burgundy-500);
+  }
+}
+
+/* Emphasised words in headings keep the heading font and just take an accent colour
+   (set with a text-* class). Unlayered so it wins over the browser's italic default. */
+h1 em,
+h2 em,
+h3 em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Flowing script accent, used sparingly (logo, signatures). */
+.script {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.18em;
+  line-height: 0.8;
+  letter-spacing: 0;
+  padding-inline: 0.04em;
+}
+
+/* Delicate sparkle used as a decorative accent */
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  color: var(--color-gold-300);
+  animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(20deg); }
+}
+
+/* Scroll reveal (see components/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Soft card used across the site */
+@layer components {
+  .card {
+    border-radius: 1.1rem;
+    background: #fff;
+    border: 1px solid color-mix(in oklab, var(--color-burgundy-900) 8%, transparent);
+    box-shadow: 0 1px 2px rgba(67, 19, 37, 0.04);
+    transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+  }
+  .card-hover:hover {
+    border-color: var(--color-gold-400);
+    box-shadow: 0 18px 40px -24px rgba(67, 19, 37, 0.35);
+    transform: translateY(-2px);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    background: var(--color-lilac-200);
+    padding: 0.5rem 0.95rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-burgundy-900);
+  }
 }
