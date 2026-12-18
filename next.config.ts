@@ -11,6 +11,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  experimental: {
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   // Press-ons were removed; old links go to the homepage.
   async redirects() {
     return [{ source: "/press-on", destination: "/", permanent: false }];
