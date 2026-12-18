@@ -1,19 +1,81 @@
 import Link from "next/link";
 
-export function Logo({ light = false, className = "" }: { light?: boolean; className?: string }) {
+function LogoMark({ light = false }: { light?: boolean }) {
+  const stroke = light ? "#d9bf8a" : "#6e213b";
+  const accent = light ? "#e9d8b4" : "#b48f52";
+  const fill = light ? "rgba(255, 251, 250, 0.06)" : "#fffbfa";
+  const textFill = light ? "#fffbfa" : "#431325";
+
   return (
-    <Link href="/" aria-label="The Joe Edit home" className={`group inline-flex items-center gap-2.5 leading-none ${className}`}>
-      <span
-        aria-hidden
-        className={`grid size-9 shrink-0 place-items-center rounded-full font-display text-[0.95rem] font-semibold ring-1 ${
-          light ? "bg-ivory/10 text-gold-300 ring-gold-300/50" : "bg-white text-burgundy-800 ring-gold-400/70"
-        }`}
+    <svg
+      viewBox="0 0 44 44"
+      fill="none"
+      aria-hidden
+      className="size-10 shrink-0 transition-transform duration-300 group-hover:scale-105"
+    >
+      {/* Outer luxury seal */}
+      <circle cx="22" cy="22" r="20.25" fill={fill} stroke={stroke} strokeWidth="1.15" />
+      <circle cx="22" cy="22" r="17.25" stroke={accent} strokeWidth="0.65" strokeOpacity="0.65" />
+
+      {/* Subtle almond nail arch framing the monogram */}
+      <path
+        d="M14.5 29.5V19.5C14.5 13.8 18 9.75 22 9.75C26 9.75 29.5 13.8 29.5 19.5V29.5"
+        stroke={accent}
+        strokeWidth="0.85"
+        strokeOpacity="0.55"
+        strokeLinecap="round"
+      />
+
+      {/* Four-point studio sparkle at the crown */}
+      <path
+        d="M22 5.2L22.65 7.1L24.55 7.75L22.65 8.4L22 10.3L21.35 8.4L19.45 7.75L21.35 7.1L22 5.2Z"
+        fill={accent}
+      />
+
+      {/* Editorial JE monogram */}
+      <text
+        x="22"
+        y="26.2"
+        textAnchor="middle"
+        fill={textFill}
+        style={{
+          fontFamily: "var(--font-display)",
+          fontSize: "13.5px",
+          fontWeight: 600,
+          letterSpacing: "0.06em",
+        }}
       >
         JE
-      </span>
-      <span className="inline-flex items-baseline gap-1 whitespace-nowrap">
-        <span className={`font-display text-[1.25rem] font-medium transition-colors ${light ? "text-ivory" : "text-ink"}`}>The Joe</span>
-        <span className={`font-script text-[1.65rem] ${light ? "text-gold-300" : "text-burgundy-700"}`}>Edit</span>
+      </text>
+
+      {/* Delicate bottom curve */}
+      <path d="M16.5 31.2C18.2 32.4 20 33 22 33C24 33 25.8 32.4 27.5 31.2" stroke={accent} strokeWidth="0.9" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function Logo({ light = false, className = "" }: { light?: boolean; className?: string }) {
+  return (
+    <Link href="/" aria-label="The Joe Edit home" className={`group inline-flex items-center gap-3 leading-none ${className}`}>
+      <LogoMark light={light} />
+      <span className="inline-flex flex-col">
+        <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
+          <span
+            className={`font-display text-[1.28rem] font-medium tracking-[0.01em] transition-colors ${
+              light ? "text-ivory" : "text-ink"
+            }`}
+          >
+            The Joe
+          </span>
+          <span className={`font-script text-[1.72rem] leading-none ${light ? "text-gold-300" : "text-burgundy-700"}`}>Edit</span>
+        </span>
+        <span
+          className={`mt-0.5 text-[0.52rem] font-medium tracking-[0.3em] uppercase ${
+            light ? "text-gold-300/75" : "text-muted"
+          }`}
+        >
+          Luxury Nail Studio
+        </span>
       </span>
     </Link>
   );
