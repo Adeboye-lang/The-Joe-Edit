@@ -5,12 +5,17 @@ import { HomeIcon } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
 import { listServices } from "@/lib/catalog";
 import { formatDuration, formatPrice } from "@/lib/format";
-import type { Service } from "@/lib/services";
+import { DEFAULT_SERVICES, type Service } from "@/lib/services";
 import { bookServiceHref } from "@/lib/site";
 
 async function LiveServices({ limit }: { limit?: number }) {
   await connection(); // names and prices come live from the dashboard
-  const all = await listServices({ activeOnly: true });
+  let all: Service[];
+  try {
+    all = await listServices({ activeOnly: true });
+  } catch {
+    all = DEFAULT_SERVICES;
+  }
   const services = limit ? all.slice(0, limit) : all;
   if (!services.length) return <p className="text-center text-muted">Our service menu is being updated. Please check back soon.</p>;
   return (

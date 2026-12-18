@@ -11,7 +11,7 @@ function LogoMark({ light = false }: { light?: boolean }) {
       viewBox="0 0 44 44"
       fill="none"
       aria-hidden
-      className="size-10 shrink-0 transition-transform duration-300 group-hover:scale-105"
+      className="size-9 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:size-10"
     >
       {/* Outer luxury seal */}
       <circle cx="22" cy="22" r="20.25" fill={fill} stroke={stroke} strokeWidth="1.15" />
@@ -56,21 +56,21 @@ function LogoMark({ light = false }: { light?: boolean }) {
 
 export function Logo({ light = false, className = "" }: { light?: boolean; className?: string }) {
   return (
-    <Link href="/" aria-label="The Joe Edit home" className={`group inline-flex items-center gap-3 leading-none ${className}`}>
+    <Link href="/" aria-label="The Joe Edit home" className={`group inline-flex items-center gap-2.5 leading-none sm:gap-3 ${className}`}>
       <LogoMark light={light} />
       <span className="inline-flex flex-col">
-        <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
+        <span className="inline-flex items-baseline gap-1 whitespace-nowrap sm:gap-1.5">
           <span
-            className={`font-display text-[1.28rem] font-medium tracking-[0.01em] transition-colors ${
+            className={`font-display text-[1.12rem] font-medium tracking-[0.01em] transition-colors sm:text-[1.28rem] ${
               light ? "text-ivory" : "text-ink"
             }`}
           >
             The Joe
           </span>
-          <span className={`font-script text-[1.72rem] leading-none ${light ? "text-gold-300" : "text-burgundy-700"}`}>Edit</span>
+          <span className={`font-script text-[1.5rem] leading-none sm:text-[1.72rem] ${light ? "text-gold-300" : "text-burgundy-700"}`}>Edit</span>
         </span>
         <span
-          className={`mt-0.5 text-[0.52rem] font-medium tracking-[0.3em] uppercase ${
+          className={`mt-0.5 text-[0.5rem] font-medium tracking-[0.22em] uppercase sm:text-[0.52rem] sm:tracking-[0.3em] ${
             light ? "text-gold-300/75" : "text-muted"
           }`}
         >

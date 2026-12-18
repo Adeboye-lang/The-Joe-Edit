@@ -63,9 +63,9 @@ export function Founder({ short = false }: { short?: boolean }) {
             className="object-cover"
           />
         </div>
-        <div className="absolute -bottom-6 left-1/2 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 rounded-full bg-burgundy-900 px-6 py-3 text-center shadow-xl ring-1 ring-gold-400/50">
-          <p className="font-script text-3xl leading-none text-gold-300">{founder.name || "The Joe Edit"}</p>
-          <p className="mt-1 text-[0.62rem] tracking-[0.25em] text-ivory/80 uppercase">{founder.role}</p>
+        <div className="absolute -bottom-6 left-1/2 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 rounded-full bg-burgundy-900 px-4 py-2.5 text-center shadow-xl ring-1 ring-gold-400/50 sm:px-6 sm:py-3">
+          <p className="font-script text-2xl leading-none text-gold-300 sm:text-3xl">{founder.name || "The Joe Edit"}</p>
+          <p className="mt-1 text-[0.58rem] leading-snug tracking-[0.2em] text-ivory/80 uppercase sm:text-[0.62rem] sm:tracking-[0.25em]">{founder.role}</p>
         </div>
       </Reveal>
 

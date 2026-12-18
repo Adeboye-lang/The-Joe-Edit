@@ -6,14 +6,30 @@ import { AcademyEnquiryForm } from "@/components/AcademyEnquiryForm";
 import { ClassBookingForm } from "@/components/ClassBookingForm";
 import { Calendar, MapPin } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
-import { sessionDates, type AcademyClass } from "@/lib/academy";
+import { DEFAULT_CLASSES, sessionDates, type AcademyClass } from "@/lib/academy";
 import { lagosNow } from "@/lib/booking/availability";
 import { listClasses } from "@/lib/catalog";
 import { formatDateShort, formatPrice, formatTime } from "@/lib/format";
 
-async function loadClasses() {
+async function loadClasses(): Promise<AcademyClass[]> {
   await connection(); // classes, dates and seats come live from the dashboard
-  return listClasses({ activeOnly: true, fromDate: lagosNow().date });
+  try {
+    return await listClasses({ activeOnly: true, fromDate: lagosNow().date });
+  } catch {
+    return DEFAULT_CLASSES.map((c, i) => ({
+      id: c.id,
+      title: c.title,
+      level: c.level,
+      description: c.text,
+      image: c.image,
+      format: c.format,
+      duration: c.duration,
+      fee: c.fee,
+      active: true,
+      sortOrder: i,
+      sessions: [],
+    }));
+  }
 }
 
 function ClassCard({ c }: { c: AcademyClass }) {

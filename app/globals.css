@@ -64,6 +64,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-weight: 300;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
@@ -103,9 +104,12 @@
     border: 1px solid var(--color-lilac-300);
     background: #fff;
     padding: 0.75rem 0.95rem;
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--color-ink);
     transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  @media (min-width: 640px) {
+    .input { font-size: 0.95rem; }
   }
   .input::placeholder { color: color-mix(in oklab, var(--color-muted) 70%, transparent); }
   .input:hover { border-color: var(--color-gold-400); }

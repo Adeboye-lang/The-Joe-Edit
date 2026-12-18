@@ -60,7 +60,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href={bookHref} className={buttonClass("gold", "hidden px-4! py-2! min-[400px]:inline-flex sm:px-5! sm:py-2.5!")}>
+          <Link href={bookHref} className={buttonClass("gold", "hidden px-4! py-2! min-[420px]:inline-flex sm:px-5! sm:py-2.5!")}>
             Book now
           </Link>
           <button

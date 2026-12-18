@@ -254,15 +254,15 @@ export function AvailabilityManager({
                 </div>
 
                 {dayDetail.override && !draft.blockedDates.includes(selected) && (
-                  <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-lilac-50 px-4 py-3 text-sm ring-1 ring-burgundy-900/8">
+                  <div className="mt-4 flex flex-col gap-2.5 rounded-2xl bg-lilac-50 px-4 py-3 text-sm ring-1 ring-burgundy-900/8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                     <span className="font-medium text-burgundy-900">Hours for this date:</span>
-                    <div className="flex items-center gap-2">
+                    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:flex">
                       <input
                         type="time"
                         step={900}
                         value={dayDetail.override.start}
                         onChange={(e) => updateCustomHours(selected, { start: e.target.value })}
-                        className="input w-32 px-3! py-1.5!"
+                        className="input min-w-0 px-3! py-1.5! sm:w-32"
                         aria-label="Custom opening time"
                       />
                       <span className="text-muted">to</span>
@@ -271,7 +271,7 @@ export function AvailabilityManager({
                         step={900}
                         value={dayDetail.override.end}
                         onChange={(e) => updateCustomHours(selected, { end: e.target.value })}
-                        className="input w-32 px-3! py-1.5!"
+                        className="input min-w-0 px-3! py-1.5! sm:w-32"
                         aria-label="Custom closing time"
                       />
                     </div>
@@ -285,7 +285,7 @@ export function AvailabilityManager({
                 ) : (
                   <>
                     <p className="mt-4 text-sm text-muted">Tap a time to block or unblock it.</p>
-                    <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
+                    <div className="mt-3 grid grid-cols-2 gap-2 min-[360px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-6">
                       {dayDetail.times.map((t) => {
                         const booked = dayDetail.bookedAt(t);
                         const blocked = draft.blockedSlots.some((s) => s.date === selected && s.time === t);

@@ -9,7 +9,7 @@ import { Phone, WhatsApp } from "./icons";
 export function FormShell({ children, title, steps, note }: { children: ReactNode; title: string; steps: string[]; note?: ReactNode }) {
   return (
     <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[1fr_19rem] lg:items-start">
-      <div className="relative overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_30px_70px_-40px_rgba(67,19,37,0.45)] ring-1 ring-burgundy-900/8 sm:p-9">
+      <div className="relative overflow-hidden rounded-[1.5rem] bg-white p-5 shadow-[0_30px_70px_-40px_rgba(67,19,37,0.45)] ring-1 ring-burgundy-900/8 sm:p-9">
         <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-300 via-gold-500 to-lilac-300" />
         {children}
       </div>

@@ -240,7 +240,7 @@ export function BookingForm({ services }: { services: Service[] }) {
               No times available on {formatDateLong(date)}. We&apos;re open Monday to Saturday, so please try another date.
             </p>
           ) : (
-            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4" role="radiogroup" aria-label="Available times">
+            <div className="grid grid-cols-2 gap-2.5 min-[380px]:grid-cols-3 sm:grid-cols-4" role="radiogroup" aria-label="Available times">
               {openSlots.map((s) => {
                 const selected = time === s.time;
                 return (

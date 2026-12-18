@@ -127,7 +127,7 @@ export function BookingsManager({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search name, phone, reference…"
-          className="input max-w-xs py-2.5!"
+          className="input w-full py-2.5! sm:max-w-xs"
           aria-label="Search bookings"
         />
       </div>
